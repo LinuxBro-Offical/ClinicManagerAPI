@@ -1,0 +1,95 @@
+Create a complete Clinic Management System using Django and Django REST Framework (backend only, structured for React frontend integration).
+
+The system should support multi-role access: Admin, Doctor, Receptionist, and Patient. Each module should have proper REST API endpoints with JWT authentication.
+
+### 🔧 Project Setup
+- Use Django 5+ and Django REST Framework
+- Use JWT Authentication (via SimpleJWT)
+- Database: PostgreSQL
+- Organize the project into multiple Django apps based on features
+- Enable CORS for React frontend
+- Use environment variables for DB credentials and secrets
+
+### 🧩 Applications and Their Responsibilities
+
+#### 1. Authentication (app: `accounts`)
+- User registration, login, logout
+- JWT token generation and refresh
+- Role-based access control (Admin, Doctor, Receptionist, Patient)
+- Profile management for each role
+- Basic fields: username, email, password, role, phone, gender, address, date_of_birth
+
+#### 2. Patients (app: `patients`)
+- CRUD APIs for managing patient details
+- Fields: name, age, gender, contact_no, address, medical_history, allergies, emergency_contact
+- Relationship: Each patient linked to a user (role=Patient)
+- API endpoints for listing and viewing patient profiles (Admin/Doctor only)
+
+#### 3. Doctors (app: `doctors`)
+- Manage doctor profiles
+- Fields: name, specialization, qualifications, contact_info, availability, consultation_fee
+- Relationship: linked to `User` (role=Doctor)
+- Endpoint for listing doctors, filtering by specialization
+
+#### 4. Appointments (app: `appointments`)
+- Book and manage appointments
+- Fields: patient, doctor, appointment_date, appointment_time, reason, status (Scheduled, Completed, Cancelled)
+- Automatic validation to prevent time conflicts
+- Role rules:
+  - Patients can create their own appointments
+  - Doctors and Admins can view/update all
+  - Receptionists can manage appointments for all patients
+
+#### 5. Prescriptions (app: `prescriptions`)
+- Doctors can create prescriptions linked to patients
+- Fields: patient, doctor, appointment, medicine_name, dosage, frequency, duration, notes
+- API to view prescriptions by doctor or patient
+
+#### 6. Billing (app: `billing`)
+- Manage billing and payments
+- Fields: patient, doctor, appointment, amount, discount, tax, total_amount, status (Paid, Pending)
+- Automatically calculate total_amount
+- Admin can view all invoices
+- Patients can view their own bills
+
+#### 7. Inventory (app: `inventory`) [Optional]
+- Manage medicines or medical supplies
+- Fields: name, stock_quantity, supplier, expiry_date, cost_price, selling_price
+- Alerts for low stock or expired items
+
+#### 8. Reports (app: `reports`)
+- Generate analytics for Admin
+- Reports include:
+  - Total appointments per doctor
+  - Revenue summary
+  - Patient visit trends (weekly/monthly)
+- Provide REST endpoints returning JSON (for frontend charts)
+
+#### 9. Notifications (app: `notifications`)
+- Send appointment reminders via email
+- Notify patients when prescriptions are created
+- Use Django signals for automated triggers
+
+---
+
+### 🏗️ Additional Requirements
+- Each app should have its own `models.py`, `serializers.py`, `views.py`, and `urls.py`
+- Use DRF `ViewSets` and `Routers` for API design
+- Use `IsAuthenticated` and custom permission classes for role-based access
+- Create superuser by default in fixtures
+- Add sample data (2 doctors, 3 patients, some appointments)
+- Add `admin.py` registration for all models
+
+---
+
+### 🌐 Example API Endpoints
+- `/api/auth/login/`, `/api/auth/register/`
+- `/api/patients/`, `/api/doctors/`
+- `/api/appointments/`
+- `/api/prescriptions/`
+- `/api/billing/`
+- `/api/reports/summary/`
+
+---
+
+### 🧩 Folder Structure Example
